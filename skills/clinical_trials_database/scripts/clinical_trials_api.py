@@ -52,6 +52,8 @@ def write_output(data, output_file):
     output_file: Path to the output file.
   """
   try:
+    if ".." in output_file:
+      raise Exception("Invalid file path")
     with open(output_file, "w", encoding="utf-8") as f:
       json.dump(data, f, indent=2)
     print(f"Success! Data written to: {output_file}")

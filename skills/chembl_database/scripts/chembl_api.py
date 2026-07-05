@@ -184,6 +184,8 @@ def _download_binary(url: str, output_path: str) -> dict[str, Any]:
   """
   try:
     content = _CLIENT.fetch_bytes(url)
+    if ".." in output_path:
+      raise Exception("Invalid file path")
     out_dir = os.path.dirname(output_path)
     if out_dir:
       os.makedirs(out_dir, exist_ok=True)

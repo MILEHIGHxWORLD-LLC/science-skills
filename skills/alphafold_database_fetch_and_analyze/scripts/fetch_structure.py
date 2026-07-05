@@ -95,7 +95,11 @@ def fetch_structure(uniprot_id, output_dir):
   entry_acc = entry.get("uniprotAccession", uniprot_id)
   metadata_filename = f"AF-{entry_acc}-F1-metadata.json"
   metadata_path = os.path.join(output_dir, metadata_filename)
-  with open(metadata_path, "w") as f:
+  base_real = os.path.realpath(output_dir)
+  target_real = os.path.realpath(metadata_path)
+  if os.path.commonpath([base_real, target_real]) != base_real:
+    raise Exception("Invalid file path")
+  with open(target_real, "w") as f:
     json.dump(entry, f, indent=2)
   print(f"  -> Saved API metadata to: {metadata_path}")
 

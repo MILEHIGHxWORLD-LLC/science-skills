@@ -101,9 +101,13 @@ def search_pdb(args: argparse.Namespace):
     total_count = response_data.get("total_count", 0)
     count_result = {"total_count": total_count}
     print(f"Total count: {total_count}", file=sys.stderr)
+    if ".." in args.output:
+      raise Exception("Invalid file path")
     with open(args.output, "w") as f:
       json.dump(count_result, f, indent=2)
   else:
+    if ".." in args.output:
+      raise Exception("Invalid file path")
     with open(args.output, "w") as f:
       f.write(content.decode("utf-8"))
 

@@ -107,6 +107,9 @@ def write_output(res, asm, output_path):
       asm: Assembly string that was used, or None.
       output_path: File path to write the JSON output to.
   """
+  if ".." in output_path:
+    print(f"Error: Invalid file path {output_path}", file=sys.stderr)
+    sys.exit(1)
   try:
     with open(output_path, "w", encoding="utf-8") as f:
       json.dump(res, f, indent=2)

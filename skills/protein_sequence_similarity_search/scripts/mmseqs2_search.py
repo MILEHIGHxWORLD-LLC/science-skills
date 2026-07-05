@@ -146,6 +146,8 @@ def search_mmseqs2(query_input, output_md, json_file, include_mgnify=False):
   """Submit sequence to ColabFold MMseqs2, parse results, write output."""
   # Redirect all print output to the .md file
   original_stdout = sys.stdout
+  if ".." in output_md:
+    raise Exception("Invalid file path")
   md_file = open(output_md, "w")
   sys.stdout = md_file
 
@@ -314,6 +316,8 @@ def _run_mmseqs2(query_input, json_file, include_mgnify, tty):
 
   # --- 5. Save JSON ---
   if json_file:
+    if ".." in json_file:
+      raise Exception("Invalid file path")
     with open(json_file, "w") as f:
       json.dump(all_homologues, f, indent=4)
     print(f"[*] JSON results successfully saved to: {json_file}")

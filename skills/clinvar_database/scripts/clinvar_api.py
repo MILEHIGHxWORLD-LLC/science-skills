@@ -33,6 +33,7 @@ import sys
 from typing import Any
 import urllib.parse
 import xml.etree.ElementTree as ET
+import defusedxml.ElementTree as DefusedET
 
 import dotenv
 from science_skills.skills.scienceskillscommon import http_client
@@ -324,7 +325,7 @@ class ClinVarClient:
     response = self._request('efetch.fcgi', params)
 
     try:
-      root = ET.fromstring(response.content.decode('utf-8'))
+      root = DefusedET.fromstring(response.content.decode('utf-8'))
     except ET.ParseError as e:
       raise RuntimeError(f'Failed to parse NCBI XML response: {e}') from e
 

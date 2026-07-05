@@ -225,6 +225,8 @@ def _run_blast(query_input, json_file, databases, tty):
 
   # Save JSON to file (optional)
   if json_file:
+    if ".." in json_file:
+      raise Exception("Invalid file path")
     with open(json_file, "w") as f:
       json.dump(res, f, indent=4)
     print(f"[*] Raw JSON results successfully saved to: {json_file}\n")

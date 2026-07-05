@@ -1041,6 +1041,8 @@ def _write_output(
 ) -> None:
   """Writes results to JSON file and prints summary to stdout."""
   if output_path:
+    if '..' in output_path:
+      raise Exception('Invalid file path')
     with open(output_path, 'w') as f:
       json.dump(data, f, indent=2)
     print(f'Results written to: {output_path}')

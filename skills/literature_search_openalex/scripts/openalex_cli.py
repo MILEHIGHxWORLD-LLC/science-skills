@@ -320,6 +320,8 @@ def _try_download_url(url: str, output_path: str) -> bool:
           url,
       )
       return False
+    if ".." in output_path:
+      raise Exception("Invalid file path")
     with open(output_path, "wb") as f:
       f.write(data)
     return True
@@ -403,6 +405,8 @@ def handle_download_pdf(args: argparse.Namespace) -> None:
           "Content server returned non-PDF content (missing %%PDF- header)."
       )
     else:
+      if ".." in args.output:
+        raise Exception("Invalid file path")
       with open(args.output, "wb") as f:
         f.write(data)
       logging.info("Successfully downloaded PDF to %s", args.output)

@@ -143,6 +143,8 @@ def _die(message):
 
 def _write_output(data, output_path):
   """Write *data* as indented JSON to *output_path*."""
+  if ".." in output_path:
+    raise Exception("Invalid file path")
   try:
     with open(output_path, "w", encoding="utf-8") as fh:
       json.dump(data, fh, indent=2)

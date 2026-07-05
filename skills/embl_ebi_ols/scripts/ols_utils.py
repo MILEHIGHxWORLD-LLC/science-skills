@@ -69,6 +69,8 @@ def write_output(data: dict[str, Any], output_path: str | None):
   """Write `data` as indented JSON to `output_path`, or print to stdout."""
   text = json.dumps(data, indent=2)
   if output_path:
+    if ".." in output_path:
+      raise Exception("Invalid file path")
     with open(output_path, "w") as f:
       f.write(text)
     print(f"Results saved to {output_path}", file=sys.stderr)

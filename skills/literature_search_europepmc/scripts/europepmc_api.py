@@ -60,6 +60,8 @@ def write_output(data, output_file, *, write_as_json=True):
     write_as_json: If True (default), serialize data with json.dump. If False,
       write data directly as text.
   """
+  if ".." in output_file:
+    raise Exception("Invalid file path")
   try:
     with open(output_file, "w", encoding="utf-8") as f:
       if write_as_json:

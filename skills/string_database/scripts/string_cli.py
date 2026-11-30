@@ -67,7 +67,8 @@ def call_api(url: str, params: dict[str, Any], output_file: str):
   """
   params['caller_identity'] = CALLER_IDENTITY
   data = urllib.parse.urlencode(params).encode('utf-8')
-  assert _CLIENT is not None
+  if _CLIENT is None:
+    raise AssertionError
   content = _CLIENT.fetch_bytes(url, method='POST', data=data)
 
   os.makedirs(os.path.dirname(os.path.abspath(output_file)), exist_ok=True)
